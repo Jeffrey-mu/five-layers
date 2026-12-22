@@ -119,5 +119,7 @@ scripts/
 
 本项目以 [MIT License](LICENSE) 开源。
 
-- `src/components/ui/layer-stack.tsx` 来自 [affectUI · Layer Stack](https://www.affectui.com/illustrations/layer-stack)（MIT），内置时做了两处向后兼容的增补，文件头有说明；
+- `src/components/ui/layer-stack.tsx` 来自 [affectUI · Layer Stack](https://www.affectui.com/illustrations/layer-stack)，以 MIT 许可开源；内置时做了两处向后兼容的增补，文件头有说明；其原始版权与许可声明归 affectUI 作者所有；
 - 页面中加载的 Noto Serif SC、Instrument Serif、Inter 字体遵循 SIL Open Font License 1.1。
+
+第三方组件与字体的权利归各自作者所有，本项目仅按上述许可使用。

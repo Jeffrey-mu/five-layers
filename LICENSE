@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party notices
-
-- Layer Stack component (src/components/ui/layer-stack.tsx, vendored with small
-  backwards-compatible additions): affectUI, https://www.affectui.com/illustrations/layer-stack
-  Free and open source under the MIT License.
-- Fonts are loaded from Google Fonts: Noto Serif SC, Instrument Serif, Inter
-  (SIL Open Font License 1.1).
