@@ -1,0 +1,109 @@
+/* ==========================================================================
+   affectUI Layer Stack —— 本项目的主题适配
+   --------------------------------------------------------------------------
+   组件本身的几何、动效与可访问性逻辑都保留原样，这里只做两件事：
+   1. 把中性灰的面板、叠层与玻璃质感换成与暖纸页面一致的配色（浅色 / 深色各一套）；
+   2. 在很窄的容器里（≤ 640px 视口）改成“上图下列表”的竖排布局，
+      避免 600 宽的画布被等比缩到 340px 时列表文字小到看不清。
+
+   组件样式由 React 19 以 <style href="ui-layer-stack"> 提升到 <head>，
+   与打包后的 CSS 先后顺序不确定，所以这里的覆盖都带上了足够的优先级。
+   ========================================================================== */
+
+/* ---------- 浅色：暖纸配色 ---------- */
+
+[data-theme="light"] .ui-lyr.ui-lyr {
+  --ui-lyr-panel: #e8e3d7;
+  --ui-lyr-pill: #fbf9f4;
+  --ui-lyr-pill-ring: rgba(23, 21, 15, 0.12);
+  --ui-lyr-text: #1b1913;
+  --ui-lyr-muted: #655f52;
+  --ui-lyr-side: #dfd9cc;
+  --ui-lyr-edge: rgba(23, 21, 15, 0.15);
+  --ui-lyr-face: rgba(255, 253, 248, 0.66);
+  --ui-lyr-face-above: rgba(255, 253, 248, 0.3);
+  --ui-lyr-side-above: rgba(223, 217, 204, 0.55);
+  --ui-lyr-accent: #2458e6;
+  --ui-lyr-accent-deep: #1b46bd;
+  --ui-lyr-tint: #e3ebff;
+  --ui-lyr-glow: rgba(47, 107, 255, 0.26);
+}
+
+/* ---------- 深色 ---------- */
+
+[data-theme="dark"] .ui-lyr.ui-lyr {
+  --ui-lyr-panel: #18181c;
+  --ui-lyr-pill: #26262b;
+  --ui-lyr-pill-ring: rgba(255, 255, 255, 0.09);
+  --ui-lyr-text: #f0ece3;
+  --ui-lyr-muted: #989285;
+  --ui-lyr-side: #26262b;
+  --ui-lyr-edge: rgba(240, 236, 227, 0.15);
+  --ui-lyr-face: rgba(255, 253, 248, 0.045);
+  --ui-lyr-face-above: rgba(255, 253, 248, 0.025);
+  --ui-lyr-side-above: rgba(38, 38, 43, 0.5);
+  --ui-lyr-accent: #7da3ff;
+  --ui-lyr-accent-deep: #2f6bff;
+  --ui-lyr-tint: #1c2745;
+  --ui-lyr-glow: rgba(62, 110, 255, 0.34);
+}
+
+/* 列表文字跟随页面字体栈，中文回退更自然 */
+.ui-lyr .ui-lyr-title,
+.ui-lyr .ui-lyr-hint {
+  font-family: var(--font-sans);
+}
+
+/* ---------- 窄屏：上图下表的竖排布局 ---------- */
+
+@media (max-width: 640px) {
+  .ui-lyr.ui-lyr {
+    aspect-ratio: auto;
+  }
+
+  .ui-lyr .ui-lyr-stack {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    /* 画布右半边原本留给列表；竖排时列表移到下方，于是把叠层整体右移 22% 让它居中 */
+    transform: translateX(22%);
+  }
+
+  .ui-lyr .ui-lyr-menu {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin: 0 2cqw 2cqw;
+    padding: 8px;
+    transform: none;
+    border-radius: 18px;
+    --ui-lyr-row: 50px;
+  }
+
+  .ui-lyr .ui-lyr-pill {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    height: 50px;
+    border-radius: 13px;
+  }
+
+  .ui-lyr .ui-lyr-row {
+    height: 50px;
+    padding: 0 16px;
+    gap: 12px;
+    border-radius: 13px;
+  }
+
+  .ui-lyr .ui-lyr-title {
+    font-size: 15.5px;
+  }
+
+  .ui-lyr .ui-lyr-hint {
+    font-size: 12px;
+    max-width: 42%;
+  }
+}
